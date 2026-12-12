@@ -1,0 +1,94 @@
+<section class="about" id="about">
+
+  <!-- ── Brand story ── -->
+  <div class="about__story">
+
+    <!-- Editorial collage: one hero product, one offset product, one badge -->
+    <div class="collage">
+      <figure class="collage__main reveal-img">
+        <img src="51tGzHNZGHL._AC._SR360,460.jpg" alt="Cybele Velvet Matte lipstick" loading="lazy" />
+      </figure>
+
+      <figure class="collage__side reveal-img" style="transition-delay:.25s">
+        <img src="61536+Bh1vL._AC._SR360,460.jpg" alt="Monaya Creamy Red lipstick" loading="lazy" />
+      </figure>
+
+      <div class="collage__badge reveal" style="transition-delay:.5s">
+        <strong>12</strong>
+        <span>Years of<br>Excellence</span>
+      </div>
+
+      <div class="collage__outline" aria-hidden="true"></div>
+      <span class="collage__est">Est. 2015 — Paris</span>
+    </div>
+
+    <!-- Text -->
+    <div class="story">
+      <span class="section-tag reveal">Our Philosophy</span>
+      <h2 class="section-title reveal" style="transition-delay:.1s">
+        Beauty is not <em>a mask</em> —<br>it's an expression
+      </h2>
+      <p class="story__lead reveal" style="transition-delay:.2s">
+        At MEAKUP, we believe luxury isn't a price point — it's a feeling. Every product begins with
+        one question: how can this make someone feel extraordinary?
+      </p>
+      <p class="reveal" style="transition-delay:.25s">
+        Founded in 2015, our formulas blend cutting-edge science with the finest natural ingredients,
+        delivering results as beautiful as they are lasting.
+      </p>
+
+      <ul class="story__values reveal" style="transition-delay:.3s">
+        <li *ngFor="let v of values">
+          <span class="value-icon">{{ v.icon }}</span>
+          <div>
+            <h4>{{ v.title }}</h4>
+            <p>{{ v.desc }}</p>
+          </div>
+        </li>
+      </ul>
+
+      <!-- wrapper carries the reveal so it doesn't override the button's hover transition -->
+      <div class="reveal" style="transition-delay:.35s">
+        <a href="#" class="btn btn--outline">
+          <span>Discover Our Story</span>
+          <div class="arrow"></div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Features ── -->
+  <div class="about__features">
+    <article class="feature reveal" *ngFor="let f of features; let i = index"
+             [style.transition-delay]="(i * 0.12) + 's'">
+      <span class="feature__num">0{{ i + 1 }}</span>
+      <h3>{{ f.title }}</h3>
+      <p>{{ f.desc }}</p>
+    </article>
+  </div>
+
+  <!-- ── Testimonials ── -->
+  <div class="about__testimonials">
+    <header class="testimonials-head">
+      <span class="section-tag reveal">Testimonials</span>
+      <h2 class="section-title reveal" style="transition-delay:.1s">What our clients <em>say</em></h2>
+    </header>
+
+    <div class="testimonials-grid">
+      <figure class="tcard reveal" *ngFor="let t of testimonials; let i = index"
+              [style.transition-delay]="(i * 0.15) + 's'">
+        <div class="tcard__stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote>{{ t.text }}</blockquote>
+        <figcaption>
+          <img [src]="t.image" [alt]="t.name" loading="lazy" />
+          <div>
+            <strong>{{ t.name }}</strong>
+            <span>{{ t.role }}</span>
+          </div>
+        </figcaption>
+        <span class="tcard__quote" aria-hidden="true">&ldquo;</span>
+      </figure>
+    </div>
+  </div>
+
+</section>

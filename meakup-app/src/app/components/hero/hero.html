@@ -1,0 +1,96 @@
+<section class="hero" id="home" (mousemove)="onMove($event)" (mouseleave)="onLeave()">
+
+  <div class="hero__glow"></div>
+  <div class="hero__grid-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <!-- particles -->
+  <span *ngFor="let p of pts" class="hero__dot"
+    [style.left]="p.x" [style.top]="p.y"
+    [style.animation-delay]="p.d" [style.animation-duration]="p.s"></span>
+
+  <!-- huge outlined word behind everything -->
+  <div class="hero__ghost" aria-hidden="true" [style.transform]="ghostTransform">BEAUTY</div>
+
+  <div class="hero__inner">
+
+    <!-- TEXT -->
+    <div class="hero__text">
+      <p class="tag hero__anim" style="--d:0">New Collection 2027</p>
+
+      <h1 class="hero__title">
+        <span class="line"><span style="--d:1">Define</span></span>
+        <span class="line"><em style="--d:2">Your Bold</em></span>
+        <span class="line"><span style="--d:3">Look<i class="dot">.</i></span></span>
+      </h1>
+
+      <p class="hero__desc hero__anim" style="--d:4">
+        Luxury cosmetics crafted for those who dare to be extraordinary —
+        rich pigments, velvet textures, unforgettable colour.
+      </p>
+
+      <div class="hero__btns hero__anim" style="--d:5">
+        <a href="#products" class="btn btn--red">
+          <span>Shop Now</span>
+          <div class="arrow"></div>
+        </a>
+        <a href="#about" class="btn btn--outline">Our Story</a>
+      </div>
+
+      <div class="hero__stats hero__anim" style="--d:6">
+        <div *ngFor="let s of stats">
+          <strong>{{ s.shown }}{{ s.suffix }}</strong>
+          <span>{{ s.label }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- IMAGE -->
+    <div class="hero__visual">
+      <div class="hero__frame-gold" [style.transform]="frameTransform"></div>
+
+      <div class="hero__frame">
+        <div class="hero__img-zoom">
+          <img src="hero-model.webp" alt="Model wearing bold red MEAKUP look" class="hero__img"
+               [style.transform]="imgTransform" fetchpriority="high" />
+        </div>
+        <div class="hero__img-fade"></div>
+        <span class="hero__shine"></span>
+      </div>
+
+      <!-- rotating badge -->
+      <div class="hero__badge">
+        <svg viewBox="0 0 100 100" class="hero__badge-svg">
+          <defs><path id="ring" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs>
+          <text font-size="9.5" fill="#c9a84c" font-family="Montserrat" letter-spacing="3.2">
+            <textPath href="#ring">LUXURY BEAUTY • BOLD LOOK • SINCE 2015 •</textPath>
+          </text>
+        </svg>
+        <span>✦</span>
+      </div>
+
+      <!-- trending card -->
+      <div class="hero__card">
+        <img src="51tGzHNZGHL._AC._SR360,460.jpg" alt="Cybele Velvet Matte lipstick" />
+        <div>
+          <span>Trending Now</span>
+          <h4>Cybele Velvet Matte</h4>
+          <strong>235 EGP</strong>
+        </div>
+        <button aria-label="Add Cybele Velvet Matte to cart">+</button>
+      </div>
+    </div>
+
+  </div>
+
+  <a href="#products" class="hero__scroll" aria-label="Scroll to collection">
+    <span>Scroll</span><i></i>
+  </a>
+
+  <!-- marquee -->
+  <div class="hero__marquee">
+    <div class="hero__marquee-track">
+      <span *ngFor="let m of marquee">{{ m }} <em>✦</em></span>
+    </div>
+  </div>
+
+</section>

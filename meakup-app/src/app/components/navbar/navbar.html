@@ -1,0 +1,48 @@
+<nav class="nav" [class.scrolled]="scrolled">
+  <a class="nav__logo" href="#"><em>MEA</em>KUP</a>
+
+  <ul class="nav__links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#products">Collection</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#">Journal</a></li>
+    <li><a href="#">Stores</a></li>
+  </ul>
+
+  <div class="nav__icons">
+    <button aria-label="Search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+    </button>
+    <button class="cart-wrap" aria-label="Cart">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <path d="M16 10a4 4 0 0 1-8 0"/>
+      </svg>
+      <span class="cart-count">3</span>
+    </button>
+    <button class="burger" [class.open]="menuOpen" (click)="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" [class.open]="menuOpen">
+  <nav>
+    <a href="#home"     (click)="close()">Home</a>
+    <a href="#products" (click)="close()">Collection</a>
+    <a href="#about"    (click)="close()">About</a>
+    <a href="#"         (click)="close()">Journal</a>
+    <a href="#"         (click)="close()">Stores</a>
+  </nav>
+  <div class="menu-social">
+    <p>Follow us</p>
+    <div>
+      <a href="#">Instagram</a>
+      <a href="#">TikTok</a>
+      <a href="#">Pinterest</a>
+    </div>
+  </div>
+</div>
